@@ -2,7 +2,6 @@ package network.nettool;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.applet.*;
 import java.awt.image.*;
 import java.util.*;
 import java.lang.String;
@@ -62,11 +61,11 @@ public class NetCanvas
 		}
 
 		if (optflag == true) {
-			if (meg != null) meg.play();
+			// Audio removed
 		} else {
 			counter++;
 			nf.setCounter(counter);
-			if (bark != null) bark.play();
+			// Audio removed
 			try {
 				nf.opt_button.setBackground(pink);
 				Thread.sleep(1000);
@@ -99,11 +98,11 @@ public class NetCanvas
 	    }
 
 	    if (d_infeas == true) {
-		if (meg != null) meg.play();
+		// Audio removed
 	    } else {
 		counter++;
 		nf.setCounter(counter);
-		if (bark != null) bark.play();
+		// Audio removed
 		try {
 		    nf.d_infeas_button.setBackground(pink);
 		    Thread.sleep(1000);
@@ -194,11 +193,11 @@ public class NetCanvas
 	    }
 
 	    if (p_infeas == true) {
-		if (meg != null) meg.play();
+		// Audio removed
 	    } else {
 		counter++;
 		nf.setCounter(counter);
-		if (bark != null) bark.play();
+		// Audio removed
 		try {
 		    nf.p_infeas_button.setBackground(pink);
 		    Thread.sleep(1000);
@@ -497,11 +496,10 @@ public class NetCanvas
 		for (i=0; i<100; i++) doList[i] = null;
 	}
 
-	AudioClip bark, meg;
-	public void putsound(AudioClip ac1, AudioClip ac2)
+	// Audio support removed (java.applet.AudioClip deprecated)
+	public void putsound(Object ac1, Object ac2)
 	{
-		bark = ac1;
-		meg  = ac2;
+		// No-op: audio support removed
 	}
 
 	public void Undo()
@@ -1266,7 +1264,7 @@ public class NetCanvas
 			   ) {
 			    // BAD CHOICE
 			    badChoice = true;
-			    if (bark != null) bark.play();
+			    // Audio removed
 			    try {
 			        getGraphics().drawString("Yikes", x, y);
 			        Thread.sleep(1000);
@@ -1286,7 +1284,7 @@ public class NetCanvas
 				entering.treeflag = false;
 				adjust_tree();
 				badChoice = true;
-				if (bark != null) bark.play();
+				// Audio removed
 			        try {
 			            getGraphics().drawString("Yikes", x, y);
 			            Thread.sleep(1000);
