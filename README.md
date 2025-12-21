@@ -1,5 +1,7 @@
 # Network Simplex Pivoting Tool
 
+Part of [Vanderbei's Java Simulations](https://github.com/pubino/vanderbei-apps) collection.
+
 An interactive Java application for learning and practicing the network simplex algorithm. Originally developed by Robert Vanderbei at Princeton University (1997).
 
 ## Overview
