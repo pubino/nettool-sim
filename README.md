@@ -1,6 +1,6 @@
 # Network Simplex Pivoting Tool
 
-Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps).
+Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#nettool-sim).
 
 An interactive Java application for learning and practicing the network simplex algorithm. Originally developed by Robert Vanderbei at Princeton University (1997).
 
