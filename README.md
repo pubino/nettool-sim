@@ -102,8 +102,3 @@ Each pivot operation:
 2. Finds the cycle created by adding this arc
 3. Determines the blocking arc in the cycle (leaving arc)
 4. Updates the spanning tree and recomputes flows
-
-## License
-
-Copyright 1997, Princeton University.
-Based on original work by Robert Vanderbei.
