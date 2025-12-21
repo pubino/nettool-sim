@@ -43,7 +43,6 @@ SOURCES := \
 	network/common/Node.java \
 	network/common/Undo.java \
 	network/common/DataField.java \
-	myutil/AppletFrame.java \
 	myutil/Format.java
 
 # App bundle settings

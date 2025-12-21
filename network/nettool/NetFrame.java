@@ -2,7 +2,6 @@ package network.nettool;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.applet.*;
 import java.awt.image.*;
 import java.util.*;
 
