@@ -1,5 +1,42 @@
 # Network Simplex Pivoting Tool
 
+[Run in your browser](https://pubino.github.io/nettool-sim/).
+
+The browser starts with a reproducible exercise. Use Build to draw a directed
+graph, Edit to change supplies and costs, and Pivot to exchange a non-tree
+and tree arc. Node a balances supply. Generate follows the original
+mode-specific topology and data generators. Reusing a seed reproduces
+the exercise.
+
+The Python model retains the Java tree flows, reduced costs, node potentials,
+and artificial coefficients. The feasible μ display gives the interval on
+which all affine flow and reduced-cost values are nonnegative. Use the
+solution checks to practice recognizing optimal bases and infeasibility
+certificates. The original score counts pivot attempts and incorrect checks.
+
+The test suite compares the Python model with the original Java app and
+exercises the browser controls.
+
+### Browser development
+
+```sh
+docker-compose up --build preview
+# Open http://localhost:8000
+docker-compose run --build --rm js-check
+docker-compose run --build --rm test
+```
+
+For a local test with JDK 25, uv and Node installed:
+
+```sh
+uv sync --locked --python 3.13.12
+uv run python scripts/build_site.py
+uv run playwright install --only-shell chromium
+uv run python -m unittest discover -s tests -v
+npm ci
+npm run check
+```
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#nettool-sim).
 
 An interactive Java application for learning and practicing the network simplex algorithm. Originally developed by Robert Vanderbei at Princeton University (1997).
@@ -64,7 +101,7 @@ java -jar dist/NetToolSim.jar
 ### Performing Pivots
 1. Select "Pivot" mode
 2. Click on a non-tree arc to make it the entering arc
-3. The algorithm will determine the leaving arc and perform the pivot
+3. Choose a tree arc to leave the basis and perform the pivot
 
 ### Checking Solution Quality
 - Click "Optimal" to check if the current basis is optimal

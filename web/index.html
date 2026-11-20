@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Network Simplex</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><a href="https://pubino.github.io/vanderbei-apps/#nettool-sim">Vanderbei’s applications</a> · Princeton University</p>
+      <h1>Network Simplex</h1>
+      <p class="intro">Build a directed network, assign supplies and costs, and practice choosing entering and leaving arcs.</p>
+    </header>
+    <section class="panel" aria-labelledby="network-title">
+      <h2 id="network-title">Network</h2>
+      <div class="viewer">
+        <div>
+          <canvas id="graph" width="530" height="300" role="img" aria-label="Directed graph with the current tree basis"></canvas>
+          <ul class="key" aria-label="Graph legend">
+            <li><span class="basic"></span> Tree arc</li>
+            <li><span class="nonbasic"></span> Non-tree arc</li>
+          </ul>
+          <dl class="facts">
+            <div><dt>Objective</dt><dd id="objective">—</dd></div>
+            <div><dt>Score</dt><dd id="score">—</dd></div>
+            <div><dt>Feasible μ</dt><dd id="bounds">—</dd></div>
+          </dl>
+          <details>
+            <summary>Graph labels</summary>
+            <div id="labels" class="toggles">
+              <label><input type="checkbox" name="flows" checked> Flows</label>
+              <label><input type="checkbox" name="slacks" checked> Reduced costs</label>
+              <label><input type="checkbox" name="costs"> Costs</label>
+              <label><input type="checkbox" name="supplies"> Supplies</label>
+              <label><input type="checkbox" name="duals"> Dual variables</label>
+              <label><input type="checkbox" name="artFlows"> Artificial flows</label>
+              <label><input type="checkbox" name="artSlacks"> Artificial slacks</label>
+              <label><input type="checkbox" name="artCosts"> Artificial costs</label>
+              <label><input type="checkbox" name="artSupplies"> Artificial supplies</label>
+            </div>
+          </details>
+        </div>
+        <div>
+          <div class="field">
+            <label for="mode">Mode</label>
+            <select id="mode" disabled>
+              <option value="build">Build network</option>
+              <option value="edit">Edit supplies and costs</option>
+              <option value="pivot" selected>Pivot</option>
+            </select>
+          </div>
+          <form id="build" hidden>
+            <fieldset disabled>
+              <div class="field"><label for="anchor">From</label><select id="anchor"></select></div>
+              <div class="field"><label for="target">To</label><select id="target"></select></div>
+              <label class="check"><input type="checkbox" id="reverse"> Reverse direction</label>
+              <button type="submit">Add arc</button>
+            </fieldset>
+            <p class="hint">Select a node, then click the graph to place a new node or connect an existing one. Drag to move a node.</p>
+          </form>
+          <form id="edit" hidden>
+            <fieldset disabled>
+              <div class="field">
+                <label for="edit-kind">Edit</label>
+                <select id="edit-kind"><option value="supply">Node supply</option><option value="cost">Arc cost</option></select>
+              </div>
+              <div class="field"><label for="edit-target">Item</label><select id="edit-target"></select></div>
+              <label class="field">Value<input id="edit-value" type="number" min="-1000000" max="1000000" step="1" required></label>
+              <button type="submit" id="save-edit">Apply</button>
+            </fieldset>
+            <p class="hint">Node a balances the other supplies.</p>
+          </form>
+          <form id="pivot">
+            <fieldset disabled>
+              <div class="field"><label for="entering">Entering arc</label><select id="entering"></select></div>
+              <div class="field"><label for="leaving">Leaving arc</label><select id="leaving"></select></div>
+              <button id="exchange" type="submit">Pivot</button>
+            </fieldset>
+          </form>
+          <fieldset id="checks" class="checks" disabled>
+            <legend>Check solution</legend>
+            <div class="actions">
+              <button class="secondary" type="button" data-check="optimal">Optimal</button>
+              <button class="secondary" type="button" data-check="primal">Primal infeasible</button>
+              <button class="secondary" type="button" data-check="dual">Dual infeasible</button>
+            </div>
+          </fieldset>
+          <form id="generator">
+            <fieldset disabled class="generator">
+              <div class="form-grid">
+                <label class="field">Nodes<input id="size" type="number" min="2" max="20" value="7" required></label>
+                <label class="field">Seed<input id="seed" type="number" min="-2147483648" max="2147483647" value="524" required></label>
+              </div>
+              <div class="actions">
+                <button type="submit" class="secondary">Generate</button>
+                <button id="undo" type="button" class="secondary" disabled>Undo</button>
+                <button id="reset" type="button" class="secondary">Reset</button>
+              </div>
+            </fieldset>
+          </form>
+          <p id="status" class="hint" role="status">Loading the Python engine…</p>
+          <p id="error" role="alert" hidden></p>
+          <button id="retry" type="button" class="secondary" hidden>Reload</button>
+        </div>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="basis-title">
+      <h2 id="basis-title">Current basis</h2>
+      <p class="hint">Tree arcs show flow. Other arcs show reduced cost. Artificial slopes multiply μ.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Arc values">
+        <table aria-label="Arc values">
+          <thead><tr><th scope="col">Arc</th><th scope="col">Basis</th><th scope="col">Cost</th><th scope="col">Value</th><th scope="col">Artificial slope</th></tr></thead>
+          <tbody id="arc-values"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>
+      <p>Based on Robert Vanderbei’s original Java application. Python runs in your browser via
+        <a href="https://pyodide.org/">Pyodide</a>. <a href="https://github.com/pubino/nettool-sim">Source on GitHub</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
